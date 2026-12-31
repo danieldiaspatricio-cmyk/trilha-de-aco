@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0c0c0e">
+<title>Painel | Trilha de Aço</title>
+<style>
+@font-face{font-family:Kanit;src:url(../kanit.woff2) format("woff2");font-weight:900;font-style:italic;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0c0c0e;color:#fff;font:16px/1.5 Inter,Roboto,system-ui,sans-serif}
+h1,h2,.n{font-family:Kanit,"Roboto Condensed",Roboto,sans-serif;font-style:italic;font-weight:900;line-height:1.05;margin:0}
+h1{font-size:30px}h2{font-size:21px}h2+p{margin:4px 0 0}
+.box{width:min(100%,1080px);margin:auto;padding:24px clamp(16px,4vw,40px) 56px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+button,input{font:inherit;border-radius:4px}button{min-height:44px;padding:8px 16px;border:1px solid #454a52;background:#22252a;color:#fff;font-weight:700;cursor:pointer}
+button.p{border:0;background:#e8650f;color:#0c0c0e;font-size:18px;min-height:52px}button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #ffb45e;outline-offset:2px}
+form{display:grid;gap:14px;max-width:380px;margin:8vh auto 0}label{display:grid;gap:5px;font-weight:600}
+input{min-height:50px;padding:8px 14px;border:1px solid #5a606a;background:#17191c;color:#fff}
+.m{color:#b4b9c0;font-size:15px}.e{color:#ffb45e;font-weight:600;margin:0}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.k div,.c{background:#17191c;border-radius:6px;padding:18px}
+.k .n{font-size:38px;display:block;margin:2px 0}.k .g{grid-row:span 2;grid-column:span 2;display:grid;align-content:center}.k .g .n{font-size:clamp(72px,12vw,112px)}.k .g b{font-size:19px}
+.f{display:flex;gap:8px;margin:28px 0 12px}.f button[aria-pressed=true]{background:#fff;color:#17191c;border-color:#fff}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+svg{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}svg text{fill:#b4b9c0;font:12px Inter,Roboto,system-ui,sans-serif}.b{fill:#e8650f}.h{fill:transparent;outline:none}.h:hover+.b,.h:focus+.b,.on+.b{fill:#ffb45e}.h:focus-visible{stroke:#ffb45e;stroke-width:2}
+.l{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.l li{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.l i{grid-column:1/-1;height:10px;background:#282b31;border-radius:4px;overflow:hidden}.l i::before{content:"";display:block;height:100%;width:var(--w);background:#e8650f;border-radius:0 4px 4px 0}
+#tip{position:fixed;z-index:2;pointer-events:none;background:#fff;color:#17191c;border-radius:4px;padding:6px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+details{margin-top:12px}summary{cursor:pointer;padding:14px 0;font-weight:700}.t{overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:8px 10px;border-bottom:1px solid #2c3036;text-align:right}td:first-child,th:first-child{text-align:left}
+@media(max-width:720px){.k{grid-template-columns:1fr 1fr}.k .g{grid-row:auto}.q{grid-template-columns:minmax(0,1fr)}.k .n{font-size:32px}}
+</style></head><body><div class="box">
+<form id="in" hidden><h1>Painel</h1><p class="m" style="margin:0">Entre com o mesmo email e senha que você usa no jogo.</p>
+<label>Email<input id="mail" type="email" autocomplete="username" required></label><label>Senha<input id="pass" type="password" autocomplete="current-password" required></label>
+<p class="e" id="err" role="alert" hidden></p><button class="p">Entrar</button></form>
+<main id="ok" hidden>
+<header><div><h1>Trilha de Aço</h1><span class="m" id="at"></span></div><div style="display:flex;gap:8px"><button id="up">Atualizar</button><button id="out">Sair</button></div></header>
+<p class="e" id="er2" role="alert" hidden></p>
+<section class="k" id="k" aria-label="Totais"></section>
+<div class="f" role="group" aria-label="Período dos gráficos"><button data-d="7">7 dias</button><button data-d="30">30 dias</button><button data-d="90">90 dias</button></div>
+<section class="q" id="q"></section>
+<details><summary>Ver os números em tabela</summary><div class="t"><table><thead><tr><th>Dia</th><th>Downloads</th><th>Jogar</th><th>Contas</th></tr></thead><tbody id="tb"></tbody></table></div></details>
+<p class="m">Downloads e jogar no navegador contam toques nos botões da página, uma vez por dia em cada navegador.</p>
+</main></div><div id="tip" hidden></div>
+<script>
+'use strict';
+const U = 'https://zhewxhznfogaxrjagpxa.supabase.co', K = 'sb_publishable_7u7y67OlRkMqZ6OrQwfqjg_ld27QjW-', $ = i => document.getElementById(i);
+const NM = { ipanema: 'Parque Ipanema', ibituruna: 'Pico da Ibituruna', serra: 'Serra Verde', pedra: 'Pedra Alta', poente: 'Poente', noite: 'Lua Cheia', neve: 'Neve no Lago' };
+const N = v => Number(v).toLocaleString('pt-BR'), day = s => s.slice(8) + '/' + s.slice(5, 7);
+let ses = null, dias = 30; try { ses = JSON.parse(localStorage.getItem('painel.sess')); } catch { }
+const save = () => { try { ses ? localStorage.setItem('painel.sess', JSON.stringify(ses)) : localStorage.removeItem('painel.sess'); } catch { } };
+async function call(path, body, tk) {
+  let r; try { r = await fetch(U + path, { method: 'POST', headers: { apikey: K, 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify(body) }); } catch { throw { off: 1 }; }
+  const j = await r.json().catch(() => null); if (!r.ok) throw { status: r.status, code: j && (j.error_code || j.message) }; return j;
+}
+const keep = j => { ses = { at: j.access_token, rt: j.refresh_token, ex: Date.now() + (j.expires_in - 60) * 1000 }; save(); };
+const say = e => e.off ? 'Sem internet. Tente de novo.' : e.code === 'invalid_credentials' ? 'Email ou senha incorretos.' : e.code === 'negado' ? 'Esta conta não tem acesso ao painel. Entre com a conta do dono.' : e.status === 429 ? 'Muitas tentativas. Espere um pouco.' : 'Não consegui carregar. Tente de novo.';
+function login(msg) { $('ok').hidden = true; $('in').hidden = false; $('err').hidden = !msg; $('err').textContent = msg || ''; }
+function leave(msg) { ses = null; save(); $('k').innerHTML = $('q').innerHTML = $('tb').innerHTML = ''; login(msg); }
+async function load() {
+  try {
+    if (Date.now() > ses.ex) keep(await call('/auth/v1/token?grant_type=refresh_token', { refresh_token: ses.rt }));
+    draw(await call('/rest/v1/rpc/painel', { p_dias: dias }, ses.at));
+  } catch (e) {
+    if (e.code === 'negado') return leave(say(e));
+    if (e.status === 400 || e.status === 401 || e.status === 403) return leave('Sua entrada venceu. Entre de novo.');
+    if ($('ok').hidden) return login(say(e)); $('er2').textContent = say(e); $('er2').hidden = false;
+  }
+}
+function bars(d, key, one, many) {
+  const W = innerWidth < 720 ? 344 : 480, H = 170, L = 30, B = 20, T = 14, mx = Math.max(...d.map(x => x[key])), p = 10 ** Math.floor(Math.log10(Math.max(mx, 1))), top = mx < 5 ? 4 : [1, 2, 4, 6, 8, 10].map(k => k * p).find(k => k >= mx), s = (W - L) / d.length, w = Math.min(24, Math.max(s - 2, 2)), y = v => H - B - v / top * (H - B - T);
+  let o = '';
+  for (const v of [0, top / 2, top]) o += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#282b31' : '#5a606a'}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${N(v)}</text>`;
+  d.forEach((x, i) => {
+    const v = x[key], X = L + i * s + (s - w) / 2, r = Math.min(4, w / 2, (H - B - y(v)));
+    o += `<rect class="h" tabindex="${v ? 0 : -1}" role="img" aria-label="${day(x.dia)}: ${N(v)} ${v === 1 ? one : many}" x="${L + i * s}" y="${T}" width="${s}" height="${H - B - T}"/>` + (v ? `<path class="b" pointer-events="none" d="M${X} ${H - B}V${y(v) + r}q0 ${-r} ${r} ${-r}H${X + w - r}q${r} 0 ${r} ${r}V${H - B}z"/>` : '<path class="b"/>');
+  });
+  const last = d.length - 1;
+  for (const i of [0, last >> 1, last]) o += `<text x="${L + (i + .5) * s}" y="${H - 3}" text-anchor="${i === last && d.length > 7 ? 'end' : i ? 'middle' : d.length > 7 ? 'start' : 'middle'}">${i === last ? 'hoje' : day(d[i].dia)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="group">${o}</svg>`;
+}
+function draw(j) {
+  const t = j.total, d = j.dias, h = d[d.length - 1], sum = k => d.reduce((a, x) => a + x[k], 0), hj = v => N(v) + ' hoje';
+  $('in').hidden = true; $('ok').hidden = false; $('er2').hidden = true;
+  $('at').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const tile = (n, v, s, g) => `<div${g ? ' class="g"' : ''}><b>${n}</b><span class="n">${v}</span><span class="m">${s}</span></div>`;
+  $('k').innerHTML = tile('Downloads', N(t.downloads), hj(h.downloads), 1) + tile('Jogar no navegador', N(t.jogar_no_navegador), hj(h.partidas)) + tile('Jogadores com conta', N(t.jogadores_com_conta), hj(h.contas))
+    + tile('Recordes salvos', N(t.recordes), 'nas sete trilhas') + tile('Doações', Number(t.reais_doados).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), N(t.doacoes_pagas) + (t.doacoes_pagas === 1 ? ' paga' : ' pagas'));
+  const card = (n, k, a, b) => `<div class="c"><h2>${n}</h2><p class="m">${N(sum(k))} em ${dias} dias</p>${bars(d, k, a, b)}</div>`, P = j.pistas.sort((a, b) => b.jogadores - a.jogadores), mp = Math.max(1, ...P.map(p => p.jogadores));
+  $('q').innerHTML = card('Downloads por dia', 'downloads', 'download', 'downloads') + card('Jogar no navegador por dia', 'partidas', 'toque', 'toques') + card('Contas novas por dia', 'contas', 'conta', 'contas')
+    + `<div class="c"><h2>Trilhas mais jogadas</h2><p class="m">Jogadores com recorde em cada uma, desde o início</p><ul class="l">${P.map(p => `<li><span>${NM[p.id] || 'Outra'}</span><b>${N(p.jogadores)}</b><i style="--w:${p.jogadores / mp * 100}%"></i></li>`).join('')}</ul></div>`;
+  $('tb').innerHTML = [...d].reverse().map(x => `<tr><td>${day(x.dia)}</td><td>${N(x.downloads)}</td><td>${N(x.partidas)}</td><td>${N(x.contas)}</td></tr>`).join('');
+  document.querySelectorAll('.f button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === dias));
+}
+const tip = $('tip'), hide = () => { tip.hidden = true; };
+const show = e => { const r = e.target; if (!r.classList || !r.classList.contains('h')) return hide(); const q = r.getBoundingClientRect(); tip.textContent = r.getAttribute('aria-label'); tip.hidden = false; tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, q.x + q.width / 2 - tip.offsetWidth / 2)) + 'px'; tip.style.top = Math.max(8, q.y - 30) + 'px'; };
+for (const n of ['pointerover', 'pointerdown', 'focusin']) document.addEventListener(n, show); addEventListener('scroll', hide, { passive: true });
+$('in').onsubmit = async e => { e.preventDefault(); const b = e.submitter || $('in').querySelector('button'); b.disabled = true; try { keep(await call('/auth/v1/token?grant_type=password', { email: $('mail').value.trim(), password: $('pass').value })); $('pass').value = ''; await load(); } catch (x) { login(say(x)); } b.disabled = false; };
+$('up').onclick = load; $('out').onclick = () => { const t = ses && ses.at; leave(); if (t) call('/auth/v1/logout?scope=local', {}, t).catch(() => { }); };
+document.querySelector('.f').onclick = e => { const d = e.target.dataset.d; if (d) { dias = +d; load(); } };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && ses && !$('ok').hidden) load(); });
+ses ? load() : login();
+</script></body></html>
