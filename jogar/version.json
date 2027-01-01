@@ -1,9 +1,9 @@
 {
- "build": 69,
- "name": "7.1",
+ "build": 70,
+ "name": "7.2",
  "minApk": 6,
  "files": {
-  "game.js": "83730348d0ecd83572f46a80c35d2e957c054082fae7c6a5335ecaff0514777a",
+  "game.js": "18134d9996ffc65228d8b95c45d5f7d640a9b55a1b25f80ab74d83141b0883d7",
   "index.html": "a83b0e84fdff9426b205ea99256b0205b5a7421d281342662605d2b4b98e82af",
   "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
  }
