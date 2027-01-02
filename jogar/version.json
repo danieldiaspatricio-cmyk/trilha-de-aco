@@ -1,10 +1,10 @@
 {
- "build": 78,
- "name": "8.0",
+ "build": 79,
+ "name": "8.1",
  "minApk": 6,
  "files": {
-  "game.js": "f3750a298f1bb4557d887d5a884f66a59e93dd76e85b638e0ee44579bda9ed4c",
-  "index.html": "08bcc1385dbd15f6e59d663ae4d3deb4b0b0d9b680ee01ec754a2b1bd4ba7bbc",
+  "game.js": "c6a18c9b64a766e3abc38b991a4e51d3a5f5dae1cf021ce77cbe594b652371ed",
+  "index.html": "9d0d64bc0a4e91779b93eb37e68fa2806aadbf460f5ef54764766a155c91be2f",
   "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
  }
 }
